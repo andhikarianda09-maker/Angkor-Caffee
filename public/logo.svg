@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 76" fill="none">
+  <path d="M20 12A30 30 0 0 0 16 58" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <g font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="800">
+    <text x="24" y="53" font-size="38" fill="#fff" textLength="158" lengthAdjust="spacingAndGlyphs">ANGKOR</text>
+    <rect x="188" y="22" width="92" height="40" fill="#7dc241"/>
+    <text x="194" y="53" font-size="32" fill="#fff" textLength="80" lengthAdjust="spacingAndGlyphs">COFFEE</text>
+  </g>
+  <path d="M268 34C262 14 280 2 300 6C302 24 290 36 268 34Z" fill="#7dc241"/>
+  <path d="M268 34C276 24 286 16 298 10" stroke="#111713" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M276 46C288 40 304 44 306 58C292 66 278 62 276 46Z" fill="#62a52d"/>
+</svg>

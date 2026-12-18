@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+~$*
+server/storage/*.json
+server/storage/*.tmp
