@@ -6,3 +6,4 @@ dist/
 ~$*
 server/storage/*.json
 server/storage/*.tmp
+/USER-MANUAL-ANGKOR-COFFEE.docx

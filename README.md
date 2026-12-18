@@ -43,6 +43,13 @@ $env:SUPABASE_SERVICE_ROLE_KEY = "service-role-key"
 npm run dev
 ```
 
+## Struktur folder
+
+- `src/`, `public/`, `api/`, `server/`, `supabase/`, `scripts/` — kode website, API, dan konfigurasi backend.
+- `docs/user-manual/` — User Manual dan screenshot pendukung; tidak digunakan atau dimasukkan ke build website.
+- `dist/` — hasil build otomatis, tidak perlu diedit dan tidak disimpan di Git.
+- `node_modules/` — dependensi lokal, dibuat oleh `npm install` dan tidak disimpan di Git.
+
 ## Fitur dan file yang mudah diedit
 
 - `src/data.js` — nama menu, kategori, harga awal, dan rekomendasi.
@@ -55,6 +62,7 @@ npm run dev
 - `supabase/schema.sql` — skema database yang harus dijalankan di Supabase.
 - `api/[...path].js` — entry point API serverless Vercel.
 - `vercel.json` — pengaturan build Vercel dan route `/admin`.
+- `docs/user-manual/` — dokumen pendukung yang terpisah dari kode website.
 
 ## API
 
