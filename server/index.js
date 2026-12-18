@@ -21,6 +21,22 @@ function sendJson(response, status, body) {
 }
 
 function readJson(request) {
+  if (request.body !== undefined) {
+    try {
+      const serialized = typeof request.body === 'string' ? request.body : JSON.stringify(request.body);
+      if (Buffer.byteLength(serialized || '', 'utf8') > maxBodyBytes) {
+        return Promise.reject(Object.assign(new Error('Request terlalu besar.'), { status: 413 }));
+      }
+      const parsed = typeof request.body === 'string' ? JSON.parse(request.body || '{}') : request.body;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return Promise.reject(Object.assign(new Error('Body harus berupa objek JSON.'), { status: 400 }));
+      }
+      return Promise.resolve(parsed);
+    } catch {
+      return Promise.reject(Object.assign(new Error('Format JSON tidak valid.'), { status: 400 }));
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let body = '';
     let tooLarge = false;
@@ -219,16 +235,14 @@ async function serveFrontend(request, response, pathname) {
   response.end(index);
 }
 
-const server = createServer(async (request, response) => {
+export async function handleApiRequest(request, response) {
   try {
     const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
-    if (url.pathname.startsWith('/api/')) {
-      await handleApi(request, response, url.pathname);
-    } else if (request.method === 'GET' || request.method === 'HEAD') {
-      await serveFrontend(request, response, url.pathname);
-    } else {
-      sendJson(response, 405, { error: 'Metode tidak didukung.' });
+    if (!url.pathname.startsWith('/api/')) {
+      sendJson(response, 404, { error: 'Endpoint API tidak ditemukan.' });
+      return;
     }
+    await handleApi(request, response, url.pathname);
   } catch (error) {
     if (!response.headersSent) {
       sendJson(response, error.status || 500, {
@@ -237,8 +251,31 @@ const server = createServer(async (request, response) => {
     }
     if (!error.status) console.error(error);
   }
-});
+}
 
-server.listen(port, () => {
-  console.log(`Angkor Coffee API siap di http://localhost:${port}`);
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isDirectRun) {
+  const server = createServer(async (request, response) => {
+    try {
+      const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+      if (url.pathname.startsWith('/api/')) {
+        await handleApiRequest(request, response);
+      } else if (request.method === 'GET' || request.method === 'HEAD') {
+        await serveFrontend(request, response, url.pathname);
+      } else {
+        sendJson(response, 405, { error: 'Metode tidak didukung.' });
+      }
+    } catch (error) {
+      if (!response.headersSent) {
+        sendJson(response, error.status || 500, {
+          error: error.status ? error.message : 'Terjadi kesalahan pada server.'
+        });
+      }
+      if (!error.status) console.error(error);
+    }
+  });
+
+  server.listen(port, () => {
+    console.log(`Angkor Coffee API siap di http://localhost:${port}`);
+  });
+}
